@@ -1,0 +1,29 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     './08/e.exe'
+relocations:
+  - { offset: 0x26, size: 0x8, addend: 0x0, symName: _calc_dist, symObjAddr: 0x0, symBinAddr: 0x100002A98, symSize: 0x84 }
+  - { offset: 0xDC, size: 0x8, addend: 0x0, symName: _calc_dist, symObjAddr: 0x0, symBinAddr: 0x100002A98, symSize: 0x84 }
+  - { offset: 0x112, size: 0x8, addend: 0x0, symName: _isInHash, symObjAddr: 0x84, symBinAddr: 0x100002B1C, symSize: 0xA0 }
+  - { offset: 0x172, size: 0x8, addend: 0x0, symName: _hash_points, symObjAddr: 0x124, symBinAddr: 0x100002BBC, symSize: 0x7C }
+  - { offset: 0x1C4, size: 0x8, addend: 0x0, symName: _add_hash, symObjAddr: 0x1A0, symBinAddr: 0x100002C38, symSize: 0xF4 }
+  - { offset: 0x232, size: 0x8, addend: 0x0, symName: _find_closest, symObjAddr: 0x294, symBinAddr: 0x100002D2C, symSize: 0x104 }
+  - { offset: 0x2E6, size: 0x8, addend: 0x0, symName: _ex81, symObjAddr: 0x398, symBinAddr: 0x100002E30, symSize: 0x1F4 }
+  - { offset: 0x3E0, size: 0x8, addend: 0x0, symName: _read_file_lines, symObjAddr: 0x0, symBinAddr: 0x100003024, symSize: 0x3E8 }
+  - { offset: 0x3FC, size: 0x8, addend: 0x0, symName: _read_file_lines, symObjAddr: 0x0, symBinAddr: 0x100003024, symSize: 0x3E8 }
+  - { offset: 0x4CF, size: 0x8, addend: 0x0, symName: _free_file_lines, symObjAddr: 0x3E8, symBinAddr: 0x10000340C, symSize: 0x88 }
+  - { offset: 0x755, size: 0x8, addend: 0x0, symName: _create_map_num, symObjAddr: 0x0, symBinAddr: 0x100003494, symSize: 0x1A8 }
+  - { offset: 0x86C, size: 0x8, addend: 0x0, symName: _create_map_num, symObjAddr: 0x0, symBinAddr: 0x100003494, symSize: 0x1A8 }
+  - { offset: 0x904, size: 0x8, addend: 0x0, symName: _create_map_char, symObjAddr: 0x1A8, symBinAddr: 0x10000363C, symSize: 0x1A4 }
+  - { offset: 0x9AA, size: 0x8, addend: 0x0, symName: _find_char, symObjAddr: 0x34C, symBinAddr: 0x1000037E0, symSize: 0x108 }
+  - { offset: 0xA22, size: 0x8, addend: 0x0, symName: _place_num, symObjAddr: 0x454, symBinAddr: 0x1000038E8, symSize: 0x44 }
+  - { offset: 0xA70, size: 0x8, addend: 0x0, symName: _place_char, symObjAddr: 0x498, symBinAddr: 0x10000392C, symSize: 0x44 }
+  - { offset: 0xABE, size: 0x8, addend: 0x0, symName: _replace_num, symObjAddr: 0x4DC, symBinAddr: 0x100003970, symSize: 0x110 }
+  - { offset: 0xB44, size: 0x8, addend: 0x0, symName: _replace_char, symObjAddr: 0x5EC, symBinAddr: 0x100003A80, symSize: 0x110 }
+  - { offset: 0xBCA, size: 0x8, addend: 0x0, symName: _print_map_char, symObjAddr: 0x6FC, symBinAddr: 0x100003B90, symSize: 0xD4 }
+  - { offset: 0xC26, size: 0x8, addend: 0x0, symName: _print_map_num, symObjAddr: 0x7D0, symBinAddr: 0x100003C64, symSize: 0xD0 }
+  - { offset: 0xC82, size: 0x8, addend: 0x0, symName: _free_map_num, symObjAddr: 0x8A0, symBinAddr: 0x100003D34, symSize: 0x7C }
+  - { offset: 0xCC2, size: 0x8, addend: 0x0, symName: _free_map_char, symObjAddr: 0x91C, symBinAddr: 0x100003DB0, symSize: 0x7C }
+  - { offset: 0xD6F, size: 0x8, addend: 0x0, symName: _main, symObjAddr: 0x0, symBinAddr: 0x100003E2C, symSize: 0x2C }
+  - { offset: 0xD7C, size: 0x8, addend: 0x0, symName: _main, symObjAddr: 0x0, symBinAddr: 0x100003E2C, symSize: 0x2C }
+...

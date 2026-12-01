@@ -30,32 +30,30 @@ int main(void) {
   }
 
   ht_hash_table *counts = ht_new(num_lines);
-  const char **distinct = malloc((size_t)num_lines * sizeof(char *));
-  if (distinct == NULL) {
-    perror("malloc distinct");
-    return EXIT_FAILURE;
-  }
-  int num_distinct = 0;
 
   for (int i = 0; i < num_lines; i++) {
-    const char *current = ht_search(counts, lines[i]);
-    if (current == NULL) {
-      distinct[num_distinct++] = lines[i];
+    int *count = ht_search(counts, lines[i]);
+    if (count == NULL) {
+      ht_insert(counts, lines[i], 1);
+    } else {
+      (*count)++;
     }
-    int count = current == NULL ? 1 : atoi(current) + 1;
-    char buffer[16];
-    snprintf(buffer, sizeof(buffer), "%d", count);
-    ht_insert(counts, lines[i], buffer);
   }
 
-  Frequency *frequencies = malloc((size_t)num_distinct * sizeof(Frequency));
+  Frequency *frequencies = malloc((size_t)counts->count * sizeof(Frequency));
   if (frequencies == NULL) {
     perror("malloc frequencies");
     return EXIT_FAILURE;
   }
-  for (int i = 0; i < num_distinct; i++) {
-    frequencies[i].value = distinct[i];
-    frequencies[i].count = atoi(ht_search(counts, distinct[i]));
+
+  int num_distinct = 0;
+  for (int i = 0; i < counts->size; i++) {
+    ht_item *item = counts->items[i];
+    if (item != NULL && item->key != NULL) {
+      frequencies[num_distinct].value = item->key;
+      frequencies[num_distinct].count = item->value;
+      num_distinct++;
+    }
   }
   qsort(frequencies, (size_t)num_distinct, sizeof(Frequency), by_count_desc);
 
@@ -68,7 +66,6 @@ int main(void) {
   printf("Product: %lld\n", res);
 
   free(frequencies);
-  free(distinct);
   ht_del_hash_table(counts);
   free_file_lines(lines, num_lines);
   return 0;

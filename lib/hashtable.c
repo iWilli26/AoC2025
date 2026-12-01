@@ -4,7 +4,7 @@
 
 #include "hashtable.h"
 
-static ht_item DELETED = {NULL, NULL};
+static ht_item DELETED = {NULL, 0};
 
 static void *check_alloc(void *ptr) {
   if (ptr == NULL) {
@@ -32,7 +32,6 @@ ht_hash_table *ht_new(int size) {
 
 static void ht_del_item(ht_item *item) {
   free(item->key);
-  free(item->value);
   free(item);
 }
 
@@ -65,7 +64,7 @@ static void ht_grow(ht_hash_table *ht) {
   ht_del_hash_table(bigger);
 }
 
-void ht_insert(ht_hash_table *ht, const char *key, const char *value) {
+void ht_insert(ht_hash_table *ht, const char *key, int value) {
   if ((ht->count + 1) * 10 > ht->size * 7) {
     ht_grow(ht);
   }
@@ -85,9 +84,7 @@ void ht_insert(ht_hash_table *ht, const char *key, const char *value) {
         free_slot = index;
       }
     } else if (strcmp(item->key, key) == 0) {
-      char *new_value = check_alloc(strdup(value));
-      free(item->value);
-      item->value = new_value;
+      item->value = value;
       return;
     }
     index = (index + 1) % ht->size;
@@ -95,7 +92,7 @@ void ht_insert(ht_hash_table *ht, const char *key, const char *value) {
 
   ht_item *item = check_alloc(malloc(sizeof(ht_item)));
   item->key = check_alloc(strdup(key));
-  item->value = check_alloc(strdup(value));
+  item->value = value;
   ht->items[free_slot] = item;
   ht->count++;
 }
@@ -116,9 +113,9 @@ static int ht_find_index(const ht_hash_table *ht, const char *key) {
   return -1;
 }
 
-const char *ht_search(const ht_hash_table *ht, const char *key) {
+int *ht_search(const ht_hash_table *ht, const char *key) {
   int index = ht_find_index(ht, key);
-  return index == -1 ? NULL : ht->items[index]->value;
+  return index == -1 ? NULL : &ht->items[index]->value;
 }
 
 void ht_delete(ht_hash_table *ht, const char *key) {

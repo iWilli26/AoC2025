@@ -7,7 +7,7 @@
 
 typedef struct {
   char *key;
-  char *value;
+  int value;
 } ht_item;
 
 typedef struct {
@@ -20,9 +20,13 @@ ht_hash_table *ht_new(int size);
 
 void ht_del_hash_table(ht_hash_table *ht);
 
-void ht_insert(ht_hash_table *ht, const char *key, const char *value);
+// Sets key to value (adds it, or overwrites the existing value).
+void ht_insert(ht_hash_table *ht, const char *key, int value);
 
-const char *ht_search(const ht_hash_table *ht, const char *key);
+// Returns a pointer to the value stored for key, or NULL if key is absent.
+// The pointer can be used to modify the value in place, e.g. (*p)++.
+// It stays valid until the next ht_insert or ht_delete on this table.
+int *ht_search(const ht_hash_table *ht, const char *key);
 
 void ht_delete(ht_hash_table *ht, const char *key);
 

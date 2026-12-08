@@ -29,15 +29,20 @@ int main(void) {
     return EXIT_FAILURE;
   }
 
-  ht_hash_table *counts = ht_new(num_lines);
+  ht_hash_table *counts = ht_new(num_lines, free);
 
   for (int i = 0; i < num_lines; i++) {
     int *count = ht_search(counts, lines[i]);
     if (count == NULL) {
-      ht_insert(counts, lines[i], 1);
-    } else {
-      (*count)++;
+      count = malloc(sizeof(int));
+      if (count == NULL) {
+        perror("malloc count");
+        exit(EXIT_FAILURE);
+      }
+      *count = 0;
+      ht_insert(counts, lines[i], count);
     }
+    (*count)++;
   }
 
   Frequency *frequencies = malloc((size_t)counts->count * sizeof(Frequency));
@@ -51,7 +56,7 @@ int main(void) {
     ht_item *item = counts->items[i];
     if (item != NULL && item->key != NULL) {
       frequencies[num_distinct].value = item->key;
-      frequencies[num_distinct].count = item->value;
+      frequencies[num_distinct].count = *(int *)item->value;
       num_distinct++;
     }
   }

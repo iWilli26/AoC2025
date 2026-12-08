@@ -18,7 +18,7 @@ int main(void) {
     return EXIT_FAILURE;
   }
 
-  ht_hash_table *counts = ht_new(num_lines);
+  ht_hash_table *counts = ht_new(num_lines, free);
   char *line = lines[0];
   printf("%s\n\n", line);
   int i = 0;
@@ -26,17 +26,22 @@ int main(void) {
     char key[2] = {line[i], '\0'};
     int *count = ht_search(counts, key);
     if (count == NULL) {
-      ht_insert(counts, key, 1);
-    } else {
-      (*count)++;
+      count = malloc(sizeof(int));
+      if (count == NULL) {
+        perror("malloc count");
+        exit(EXIT_FAILURE);
+      }
+      *count = 0;
+      ht_insert(counts, key, count);
     }
+    (*count)++;
     i++;
   }
 
   for (int slot = 0; slot < counts->size; slot++) {
     ht_item *item = counts->items[slot];
     if (item != NULL && item->key != NULL) {
-      printf("[%d] \"%s\" => %d\n", slot, item->key, item->value);
+      printf("[%d] \"%s\" => %d\n", slot, item->key, *(int *)item->value);
     }
   }
 

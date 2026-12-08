@@ -69,3 +69,10 @@ void free_file_lines(char **lines, int num_lines) {
   }
   free(lines);
 }
+
+int max(int a, int b) {
+  if (a > b) {
+    return a;
+  }
+  return b;
+}

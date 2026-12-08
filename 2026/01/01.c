@@ -71,5 +71,6 @@ int main(void) {
   return 0;
 }
 
-// gcc -Wall -Wextra -g3 -I./lib ./2026/01/01.c ./lib/base.c ./lib/hashtable.c
+// gcc -Wall -Wextra -g3 -I./lib -o ./2026/01/output/01
+//   ./2026/01/01.c ./lib/base.c ./lib/hashtable.c
 // ./2026/01/output/01

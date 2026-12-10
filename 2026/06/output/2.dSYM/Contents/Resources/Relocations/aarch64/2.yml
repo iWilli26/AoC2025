@@ -1,5 +1,5 @@
 ---
 triple:          'arm64-apple-darwin'
-binary-path:     './2026/05/output/2'
+binary-path:     './2026/06/output/2'
 relocations:     []
 ...
